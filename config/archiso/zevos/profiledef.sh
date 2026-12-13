@@ -7,7 +7,7 @@ iso_application="ZevOS Linux Live/Rescue Environment"
 iso_version="0.1.0-dev"
 install_dir="zevos"
 buildmodes=('iso')
-bootmodes=('uefi-x64.systemd-boot.esp' 'uefi-x64.systemd-boot.eltorito')
+bootmodes=('uefi.systemd-boot')
 
 arch="x86_64"
 pacman_conf="pacman.conf"
