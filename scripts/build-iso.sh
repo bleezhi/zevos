@@ -7,7 +7,7 @@ OUT_DIR="${ROOT_DIR}/out"
 WORK_DIR="${ROOT_DIR}/work"
 
 if [[ "${EUID}" -ne 0 ]]; then
-  echo "Run this script as root (for example: sudo ./scripts/build-iso.sh)." >&2
+  echo "Run this script as root (for example: sudo bash ./scripts/build-iso.sh)." >&2
   exit 1
 fi
 
@@ -20,6 +20,11 @@ if [[ ! -f "${PROFILE_DIR}/profiledef.sh" || ! -f "${PROFILE_DIR}/packages.x86_6
   echo "The ZevOS archiso profile is incomplete: ${PROFILE_DIR}" >&2
   exit 1
 fi
+
+# Enable networking in the live system without relying on host state.
+NETWORK_WANTS="${PROFILE_DIR}/airootfs/etc/systemd/system/multi-user.target.wants"
+mkdir -p "${NETWORK_WANTS}"
+ln -sfn /usr/lib/systemd/system/NetworkManager.service "${NETWORK_WANTS}/NetworkManager.service"
 
 mkdir -p "${OUT_DIR}" "${WORK_DIR}"
 mkarchiso -v -w "${WORK_DIR}" -o "${OUT_DIR}" "${PROFILE_DIR}"
