@@ -5,6 +5,7 @@ linux-firmware
 amd-ucode
 intel-ucode
 archlinux-keyring
+pacman-mirrorlist
 systemd
 systemd-sysvcompat
 networkmanager
