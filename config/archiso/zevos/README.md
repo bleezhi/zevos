@@ -11,7 +11,7 @@ This is the first live-system profile for ZevOS Linux. It uses upstream Arch Lin
 - Basic networking, hardware inspection and troubleshooting tools
 - Filesystem, partitioning, encryption and LVM utilities
 
-The image currently boots to a console. A graphical desktop and disk installer are not included yet.
+The image currently boots to a console. The live ISO automatically logs root into tty1 and enables NetworkManager. A graphical desktop and disk installer are not included yet.
 
 ## Build
 
@@ -19,7 +19,7 @@ Use an up-to-date Arch Linux build host or container with `archiso` installed:
 
 ```sh
 sudo pacman -Syu --needed archiso
-sudo ./scripts/build-iso.sh
+sudo bash ./scripts/build-iso.sh
 ```
 
 The resulting ISO is written to `out/`. Temporary work files are written to `work/`.
