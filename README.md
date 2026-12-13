@@ -6,7 +6,7 @@
 
 ZevOS starts as an Arch-compatible binary-package distribution with its own release identity, configuration, installer/live image, and curated package repository. It will use upstream Linux and upstream packages wherever practical instead of maintaining a private fork of the entire Linux ecosystem.
 
-The first milestone is a reproducible, bootable x86_64 base image. A ZevOS-owned package repository and Zev-specific tooling follow once the base image is reliable.
+The first milestone is a UEFI-bootable x86_64 live base built with Archiso. A ZevOS-owned package repository and Zev-specific tooling follow once the base image is reliable.
 
 ## Initial platform decisions
 
@@ -25,8 +25,8 @@ These are initial engineering choices, not permanent constraints.
 
 - `distro/`: architecture and release policy
 - `packages/`: ZevOS-maintained package recipes
-- `config/`: image and system configuration
-- `scripts/`: build and validation helpers
+- `config/`: archiso live-image profile and system configuration
+- `scripts/`: ISO build and validation helpers
 - `legacy-kernel/`: reserved for the original freestanding kernel if/when it is moved
 
 The existing hobby-kernel sources are intentionally preserved. The release-gated branch transition is documented in [`distro/BRANCH-MIGRATION.md`](distro/BRANCH-MIGRATION.md), and the development plan is tracked in [`distro/ROADMAP.md`](distro/ROADMAP.md).
@@ -48,7 +48,7 @@ sudo pacman -U ./zevos-release-*.pkg.tar.zst
 
 ## Current status
 
-This branch begins the Linux distribution migration. It is **not yet a bootable ISO** and must not be installed on real hardware. The legacy `main` and `nightly` branches will remain untouched until ZevOS Linux 1.0 passes the documented release gate; only then will they become `main-og` and `nightly-og`, while this branch becomes `main`.
+This branch now contains an initial Archiso live profile and an automated ISO build workflow. The ISO has not yet been successfully built and boot-tested, so it remains experimental and must not be installed on real hardware. The legacy `main` and `nightly` branches will remain untouched until ZevOS Linux 1.0 passes the documented release gate; only then will they become `main-og` and `nightly-og`, while this branch becomes `main`.
 
 Milestones:
 1. Build and test the ZevOS release-identity package.
