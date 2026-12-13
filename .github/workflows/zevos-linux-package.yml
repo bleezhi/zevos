@@ -2,12 +2,12 @@ name: ZevOS Linux package checks
 
 on:
   push:
-    branches: [linux-distro]
+    branches: [linux-distro, main]
     paths:
       - "packages/**"
       - ".github/workflows/zevos-linux-package.yml"
   pull_request:
-    branches: [linux-distro]
+    branches: [linux-distro, main]
     paths:
       - "packages/**"
       - ".github/workflows/zevos-linux-package.yml"
