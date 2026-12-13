@@ -1,0 +1,11 @@
+NAME="ZevOS"
+PRETTY_NAME="ZevOS Linux 0.1.0 (Development Live)"
+ID=zevos
+ID_LIKE=arch
+VERSION="0.1.0-dev"
+VERSION_ID=0.1.0
+BUILD_ID=development
+ANSI_COLOR="0;36"
+HOME_URL="https://github.com/bleezhi/zevos"
+BUG_REPORT_URL="https://github.com/bleezhi/zevos/issues"
+SUPPORT_URL="https://github.com/bleezhi/zevos/issues"
