@@ -21,7 +21,9 @@ permissions:
 jobs:
   build-iso:
     runs-on: ubuntu-latest
-    container: archlinux:base-devel
+    container:
+      image: archlinux:base-devel
+      options: --privileged
     steps:
       - name: Update Arch Linux and install archiso
         run: pacman -Syu --noconfirm archiso git pacman-mirrorlist
