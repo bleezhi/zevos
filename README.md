@@ -29,7 +29,7 @@ These are initial engineering choices, not permanent constraints.
 - `scripts/`: build and validation helpers
 - `legacy-kernel/`: reserved for the original freestanding kernel if/when it is moved
 
-The existing hobby-kernel sources are intentionally preserved.
+The existing hobby-kernel sources are intentionally preserved. The release-gated branch transition is documented in [`distro/BRANCH-MIGRATION.md`](distro/BRANCH-MIGRATION.md), and the development plan is tracked in [`distro/ROADMAP.md`](distro/ROADMAP.md).
 
 ## Build the first ZevOS package
 
@@ -48,7 +48,7 @@ sudo pacman -U ./zevos-release-*.pkg.tar.zst
 
 ## Current status
 
-This branch begins the Linux distribution migration. It is **not yet a bootable ISO** and must not be installed on real hardware.
+This branch begins the Linux distribution migration. It is **not yet a bootable ISO** and must not be installed on real hardware. The legacy `main` and `nightly` branches will remain untouched until ZevOS Linux 1.0 passes the documented release gate; only then will they become `main-og` and `nightly-og`, while this branch becomes `main`.
 
 Milestones:
 1. Build and test the ZevOS release-identity package.
