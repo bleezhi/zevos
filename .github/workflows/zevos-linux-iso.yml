@@ -1,0 +1,45 @@
+name: ZevOS Linux ISO
+
+on:
+  push:
+    branches: [linux-distro, main]
+    paths:
+      - "config/archiso/**"
+      - "scripts/build-iso.sh"
+      - ".github/workflows/zevos-linux-iso.yml"
+  pull_request:
+    branches: [linux-distro, main]
+    paths:
+      - "config/archiso/**"
+      - "scripts/build-iso.sh"
+      - ".github/workflows/zevos-linux-iso.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Update Arch Linux and install archiso
+        run: pacman -Syu --noconfirm archiso
+
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build ZevOS live ISO
+        run: ./scripts/build-iso.sh
+
+      - name: Generate checksums
+        run: sha256sum out/*.iso > out/SHA256SUMS
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: zevos-linux-0.1.0-dev-x86_64
+          path: |
+            out/*.iso
+            out/SHA256SUMS
+          if-no-files-found: error
