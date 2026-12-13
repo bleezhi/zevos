@@ -24,7 +24,7 @@ jobs:
     container: archlinux:base-devel
     steps:
       - name: Update Arch Linux and install archiso
-        run: pacman -Syu --noconfirm archiso
+        run: pacman -Syu --noconfirm archiso git pacman-mirrorlist
 
       - name: Check out source
         uses: actions/checkout@v4
