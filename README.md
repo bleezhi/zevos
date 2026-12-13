@@ -1,6 +1,7 @@
 # ZevOS
 
 A tiny x86_64 hobby operating system built from scratch with C and NASM assembly.
+# This OS will stop being a hobby kernel to switch to an Arch Linux based distro. Original stuff will be changed to main-og and nightly-og.
 
 ## Current status
 
