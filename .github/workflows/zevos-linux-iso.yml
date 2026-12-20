@@ -45,3 +45,4 @@ jobs:
             out/*.iso
             out/SHA256SUMS
           if-no-files-found: error
+# Manual CI refresh: rerun the ISO build after artifact expiry.
